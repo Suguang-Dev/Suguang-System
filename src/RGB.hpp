@@ -1,12 +1,6 @@
 #pragma once
 #include "stdafx.hpp"
 
-using std::cerr;
-using std::string;
-using std::exception;
-using std::stoi;
-using std::tolower;
-using std::isxdigit;
 
 constexpr const char* EMPTY_STRING = "";
 
@@ -20,7 +14,7 @@ class RGB{                                                                      
         uint8_t Red;        //红色通道, 对应 StyleSystem::ColorStyle::FCRC
         uint8_t Green;      //绿色通道, 对应 StyleSystem::ColorStyle::FCGC
         uint8_t Blue;       //蓝色通道, 对应 StyleSystem::ColorStyle::FCBC
-        static uint8_t HexToInt(const string& Hex);
+        static uint8_t HexToInt(const std::string& Hex);
     public:
         enum class Get{     // 枚举: 当前对象    红, 绿, 蓝  分别的十进制值    作为传入的参数
             _Red_,          // 红的;
@@ -29,7 +23,7 @@ class RGB{                                                                      
         };
         constexpr RGB();
         constexpr RGB(uint8_t, uint8_t, uint8_t);
-        RGB(const string& InputRGBString);
+        RGB(const std::string& InputRGBString);
         uint8_t GetColor(Get) const;
 };
 

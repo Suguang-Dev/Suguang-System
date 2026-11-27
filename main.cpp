@@ -4,26 +4,29 @@
 #include "sysstd.hpp"
 using namespace std;
 
-// version: 0.1.{20260929.215244} -ttt
-
+/*
 void StringWrite(const string& str, BIOS& b){   
     //Issue by @Suguang-Dev, Created & Published. 
     //SYSTEM-App do not use this.
     for(char c:str) b.write(c);
 }
+*/
 
 
-void MainFunction(BIOS& bios){
+void MainFunction(BIOS& bios,Shell& shell){
     for(char c:bios.ver()) bios.write(c);
     bios.write('\n');
     for(char c:Version::GetVersion()) bios.write(c);
-}
+    bios.write('\n');
+    shell.Help();
+}   
 
 
 int main(void){
     BIOS bios;
+    Shell shell;
     bios.PowerOnSelfTest();
-    MainFunction(bios);
+    MainFunction(bios,shell);
     bios.ClearScreen();
     bios.end();
     cin.get();

@@ -1,4 +1,5 @@
 #pragma once
+#include <cstdint>
 namespace StyleSystem{                                                                                                  //颜色设定
 
     class ColorStyle{
@@ -19,9 +20,12 @@ namespace StyleSystem{                                                          
             uint8_t FCRC,
             uint8_t FCGC,
             uint8_t FCBC,
+
             bool    FFBA = 0x00,
             bool    FFIA = 0x00,
             bool    FFUA = 0x00,
+            bool    SBGA = 0x00,
+
             uint8_t BCRC = 0x00,
             uint8_t BCGC = 0x00,
             uint8_t BCBC = 0x00
@@ -33,6 +37,8 @@ namespace StyleSystem{                                                          
             FontFontBoldAdjustment          (FFBA),
             FontFontItalicAdjustment        (FFIA),
             FontFontUnderlineAdjustment     (FFUA),
+
+            ShowBackgroundAdjustment        (SBGA),
 
             BackgroundColorRedChannel       (BCRC),
             BackgroundColorGreenChannel     (BCGC),
