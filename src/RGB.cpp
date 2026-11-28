@@ -1,4 +1,5 @@
 #include "RGB.hpp"
+#include <cstdio>
 #include <string>
 
 uint8_t RGB::HexToInt(const std::string& Hex){
@@ -6,50 +7,43 @@ uint8_t RGB::HexToInt(const std::string& Hex){
         return static_cast<uint8_t>(std::stoi(Hex, nullptr, 16));
     }
     catch(const std::exception& e){
-        std::cerr << "This Hex std::string"<< Hex
-             << " cannot change to int." << e.what() 
-             << '\n';
-        return 0;
+        std::fprintf(stderr, "This Hex string \"%s\" cannot change to int. Error: %s\n", Hex.c_str(), e.what());
+        std::abort();
     }
 }
-RGB::RGB(const std::string& InputRGBString){      // 只给一个字符串就……转成RGB颜色然后颜色化
-    std::string RedGreenBlueString               =       InputRGBString;                                 // 拷贝一份, 不会改变原值
+RGB::RGB(const std::string& InputRGBString){
+    std::string RedGreenBlueString = InputRGBString;
 
-    for(char &c : RedGreenBlueString)  c    =       static_cast<char>(std::std::tolower(static_cast<unsigned char>(c))); 
-                                                                                                    // 强迫症犯了必须小写
-    if(RedGreenBlueString.empty() == false                                                          // 不是空的才给过不要等下炸了.
-    and RedGreenBlueString.at(0) == '#' )           RedGreenBlueString.erase(RedGreenBlueString.begin());
-                                                                                                    // 删掉一些开头"#"
-    if(RedGreenBlueString.size() == 3){                                                             // 短写的RGB代号, 没事转一下
-        std::string OldRedGreenBlueString        =       RedGreenBlueString;                             // 临时变量因为需要重新赋值
-        RedGreenBlueString                  =       EMPTY_STRING;                                   // 其实没啥用就是清空字符串
-        for(char c:OldRedGreenBlueString)           RedGreenBlueString.append(2,c);                 // 删掉的我要两倍拿回来!
+    for(char &c : RedGreenBlueString)  c = static_cast<char>(std::tolower(static_cast<unsigned char>(c))); 
+    if(RedGreenBlueString.empty() == false
+    && RedGreenBlueString.at(0) == '#' ) RedGreenBlueString.erase(RedGreenBlueString.begin());
+    if(RedGreenBlueString.size() == 3){
+        std::string OldRedGreenBlueString = RedGreenBlueString;
+        RedGreenBlueString = "\0";
+        for(char c:OldRedGreenBlueString)     RedGreenBlueString.append(2,c);
     }
-    if(RedGreenBlueString.size() != 6){                                                             // 这还不是六的长度? 非标吧!
-        std::cerr <<                                     "[RGB] Input NOT RGB Code! Error from: \""      // 炸了: 不是正经RGB! 
-             <<                                     RedGreenBlueString << "\"." << ErrorCodes::fail // 扔回给系统加上fail
-             <<                                     " \n";                                          // 依旧endl的宠被'\n'抢了
-            Red                             =       0;
-            Green                           =       0;                                              // 黑化了家人们
-            Blue                            =       0;
-        return;                                                                                     // 炸
+    if(RedGreenBlueString.size() != 6){
+         std::fprintf(stderr, "[RGB] Input NOT RGB Code! Error from: \"%s\". %s\n",RedGreenBlueString.c_str(), ErrorCodes::fail);
+            Red = 0;
+            Green = 0;
+            Blue = 0;
+        std::abort();
     }
-    for(char c : RedGreenBlueString){                                                               // 依旧懒得写(i=0;i<n;i++)
-        bool IF                             =       std::isxdigit(static_cast<unsigned char>(c));        // 检测是不是16进制
-        if (not IF) {                                                                               // 不是?!!
-            std::cerr <<                                 "[RGB] Illegal Char. \"" << c << "\" in Code: " // 非法玩意儿枪毙了
-                 <<                                 RedGreenBlueString << "Go to #000000\n";      // 黑化了家人们
-            Red                             =       0;
-            Green                           =       0;                                              // 黑化中……
-            Blue                            =       0;
+    for(char c : RedGreenBlueString){
+        bool IF = std::isxdigit(static_cast<unsigned char>(c));
+        if (!IF) {
+            std::fprintf(stderr, "[RGB] Illegal Char. \"%c\" in Code: %s. Go to #000000\n", c, RedGreenBlueString.c_str());
+            Red = 0;
+            Green = 0;
+            Blue = 0;
             return;
         }
     }
-    Red     =   static_cast<uint8_t>(HexToInt(RedGreenBlueString.substr(0,2)));
-    Green   =   static_cast<uint8_t>(HexToInt(RedGreenBlueString.substr(2,2)));                     // 颜色化
-    Blue    =   static_cast<uint8_t>(HexToInt(RedGreenBlueString.substr(4,2)));
+    Red = static_cast<uint8_t>(HexToInt(RedGreenBlueString.substr(0,2)));
+    Green = static_cast<uint8_t>(HexToInt(RedGreenBlueString.substr(2,2)));
+    Blue = static_cast<uint8_t>(HexToInt(RedGreenBlueString.substr(4,2)));
 }
-uint8_t RGB::GetColor(Get Color) const {     // 合理的获取颜色而不是不优雅的RGB::Red
+uint8_t RGB::GetColor(Get Color) const {
     switch(Color){
         case Get::_Red_:
             return Red;
@@ -58,8 +52,8 @@ uint8_t RGB::GetColor(Get Color) const {     // 合理的获取颜色而不是�
         case Get::_Blue_:
             return Blue;
         default:
-            std::cerr << "Is maker made a new version and forgot to fix this? Call suguang_163com@163.com!\n";
-            return 0;
+            std::fprintf(stderr,"Is maker made a new version and forgot to fix this? Call suguang_163com@163.com!\n");
+            std::abort();
     }
 }
 

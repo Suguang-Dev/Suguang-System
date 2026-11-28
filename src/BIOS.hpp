@@ -1,45 +1,46 @@
 #pragma once
-#include "RGB.hpp"
-#include "stdafx.hpp"
-#include "StyleSystem.hpp"
-#include <cstring>
 
-using std::cout;
-using std::cin;
-using std::getline;
-using std::string;
-using std::to_string;
-using std::thread;
-using std::string;
+#include <string>
+#include <string_view>
+#include <cstdint>
+
+#include "RGB.hpp"
+#include "StyleSystem.hpp"
+
 
 class BIOS{                                                                                                            //标准输入输出系统
     public:
-        enum Authority{ Guest , NormalUser , HighUser , SuperUser , SYSTEM , TrustedInstaller , SystemMakerTeam };
+        enum class Authority{ Guest , NormalUser , HighUser , SuperUser , System , TrustedInstaller , SystemMakerTeam };
     private:
-        const string LatestUpdate =     "20260925(Q3)";  //start on 260925
-        const string      Version =     "Standard";
-        const string        Maker =     "Suguang-Dev(on Github)";
-        const string        Email =     "suguang_163com@163.com";
-              string     UserName =     "User";
-              string      CPUInfo =     "Unknown CPU";
-            uint64_t   MemoryInfo =     0; //GiB
-
+        inline static constexpr   const char* LatestUpdate_ =      "20260925(Q3)";              //start on 260925
+        inline static constexpr   const char*      Version_ =      "Standard";
+        inline static constexpr   const char*        Maker_ =      "Suguang-Dev(on Github)";
+        inline static constexpr   const char*        Email_ =      "suguang_163com@163.com";
+                                  std::string     UserName_ =      "User";
+                                  std::string      CPUInfo_ =      "Unknown CPU";
+                                  Authority       UserAuth_ =      Authority::System;           //默认权限，在Suguang-System启动后自动褪去权限
+                                  uint64_t      MemoryInfo_ =      0;                           //GiB
     public:
-        BIOS();
-        BIOS(string);
-        string ver();
-        void write(char);
-        void write(const char* c);
-        void write(char,const StyleSystem::ColorStyle&) ;
-        void write(char,int,int,int) ;
-        void write(char,const RGB&) ;
-        void input(string& str);
-        void backspace(const StyleSystem::ColorStyle& s={});
-        void ClearScreen(DWORD DelayMs = 0);
-        void Ring(DWORD freq=440, DWORD duration = 100) ;
-        void end();
+                 BIOS();
+        explicit BIOS(std::string_view);
+
+        std::string Ver();
+
+        void Write(char);
+        void Write(const char*);
+        void Write(std::string_view);
+        void Write(std::string_view,const StyleSystem::ColorStyle&);
+        void Write(std::string_view,int,int,int);
+        void Write(std::string_view,const RGB&);
+
+        void Input(std::string& str);
+        void Backspace(const StyleSystem::ColorStyle& s={});
+        void ClearScreen(uint32_t DelayMs = 0);
+        void Ring(uint32_t freq=440, uint32_t duration = 100);
+        
+        void End();
         ~BIOS();
         void PowerOnSelfTest();
-        string GetCPUInfo() ;
+        std::string GetCPUInfo() ;
         uint64_t CheckMemory() ;
 };

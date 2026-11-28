@@ -1,5 +1,5 @@
 #include "Version.hpp"
-namespace {
+namespace Version{
     constexpr const char* MainVer  = "0";
     constexpr const char* ForkVer  = "1";
     constexpr const char* Point    = "000";

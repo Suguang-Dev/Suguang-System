@@ -2,34 +2,20 @@
 
 #include "stdafx.hpp"
 #include "sysstd.hpp"
-using namespace std;
 
-/*
-void StringWrite(const string& str, BIOS& b){   
-    //Issue by @Suguang-Dev, Created & Published. 
-    //SYSTEM-App do not use this.
-    for(char c:str) b.write(c);
-}
-*/
-
-
-void MainFunction(BIOS& bios,Shell& shell){
-    for(char c:bios.ver()) bios.write(c);
-    bios.write('\n');
-    for(char c:Version::GetVersion()) bios.write(c);
-    bios.write('\n');
-    shell.Help();
+void MainFunction(BIOS& bios){
+    for(char c:bios.Ver()) bios.Write(c);
+    bios.Write('\n');
+    for(char c:Version::GetVersion()) bios.Write(c);
+    bios.Write('\n');
 }   
 
 
 int main(void){
     BIOS bios;
-    Shell shell;
     bios.PowerOnSelfTest();
-    MainFunction(bios,shell);
-    bios.ClearScreen();
-    bios.end();
-    cin.get();
+    MainFunction(bios);
+    getchar();
     return 0;
 }
 

@@ -1,5 +1,6 @@
 #pragma once
 #include <cstdint>
+#include "RGB.hpp"
 namespace StyleSystem{                                                                                                  //颜色设定
 
     class ColorStyle{
@@ -33,6 +34,32 @@ namespace StyleSystem{                                                          
             FontColorRedChannel             (FCRC),
             FontColorGreenChannel           (FCGC),
             FontColorBlueChannel            (FCBC),
+
+            FontFontBoldAdjustment          (FFBA),
+            FontFontItalicAdjustment        (FFIA),
+            FontFontUnderlineAdjustment     (FFUA),
+
+            ShowBackgroundAdjustment        (SBGA),
+
+            BackgroundColorRedChannel       (BCRC),
+            BackgroundColorGreenChannel     (BCGC),
+            BackgroundColorBlueChannel      (BCBC)
+        {}
+        constexpr ColorStyle(
+            RGB&    IRGB,
+
+            bool    FFBA = 0x00,
+            bool    FFIA = 0x00,
+            bool    FFUA = 0x00,
+            bool    SBGA = 0x00,
+
+            uint8_t BCRC = 0x00,
+            uint8_t BCGC = 0x00,
+            uint8_t BCBC = 0x00
+        ):
+            FontColorRedChannel             (IRGB.GetColor(RGB::Get::_Red_)),
+            FontColorGreenChannel           (IRGB.GetColor(RGB::Get::_Green_)),
+            FontColorBlueChannel            (IRGB.GetColor(RGB::Get::_Blue_)),
 
             FontFontBoldAdjustment          (FFBA),
             FontFontItalicAdjustment        (FFIA),
