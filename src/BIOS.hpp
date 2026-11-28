@@ -12,7 +12,7 @@ class BIOS{                                                                     
     public:
         enum class Authority{ Guest , NormalUser , HighUser , SuperUser , System , TrustedInstaller , SystemMakerTeam };
     private:
-        inline static constexpr   const char* LatestUpdate_ =      "20260925(Q3)";              //start on 260925
+        inline static constexpr   const char* LatestUpdate_ =      "20261128(Q4)";              //start on 260925
         inline static constexpr   const char*      Version_ =      "Standard";
         inline static constexpr   const char*        Maker_ =      "Suguang-Dev(on Github)";
         inline static constexpr   const char*        Email_ =      "suguang_163com@163.com";

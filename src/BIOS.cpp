@@ -121,9 +121,9 @@ void BIOS::ClearScreen(uint32_t DelayMs){
     } else {
         uint32_t Columns = ConsoleScreenBufferInfo.dwSize.X;
         for (uint32_t Row = 0; Row < static_cast<uint32_t>(ConsoleScreenBufferInfo.dwSize.Y); ++Row) {
-            COORD line_pos = { 0, static_cast<SHORT>(Row) };
-            FillConsoleOutputCharacterA(HConsole, ' ', Columns, line_pos, &Written);
-            FillConsoleOutputAttribute(HConsole, ConsoleScreenBufferInfo.wAttributes, Columns, line_pos, &Written);
+            COORD LinePosition = { 0, static_cast<SHORT>(Row) };
+            FillConsoleOutputCharacterA(HConsole, ' ', Columns, LinePosition, &Written);
+            FillConsoleOutputAttribute(HConsole, ConsoleScreenBufferInfo.wAttributes, Columns, LinePosition, &Written);
             Sleep(SafeDelay);
         }
         SetConsoleCursorPosition(HConsole, Home);
