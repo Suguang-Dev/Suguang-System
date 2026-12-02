@@ -2,8 +2,9 @@
 chcp 65001 >nul
 echo [Build] 开始构建 C++23 模块项目...
 
-set GCC="F:/gcc/MSYS2_GCC_16.2.0/ucrt64/bin/g++.exe"
-set STDCC="F:/gcc/MSYS2_GCC_16.2.0/ucrt64/include/c++/16.2.0/bits/std.cc"
+set GCC="A:/ucrt64/bin/g++.exe"
+set STDCC="A:/ucrt64/include/c++/16.2.0/bits/std.cc"
+:: A:安装MSYS2的路径
 
 :: 检查是否已经生成了 std 模块缓存
 if not exist gcm.cache (
