@@ -3,3 +3,4 @@
 *.gcm
 gcm.cache/
 Releases/
+.vscode/
